@@ -4,10 +4,17 @@ In the first lab, the class created a network on a program called vSphere, which
 
 In the next lab, the class accessed an on-prem virtual machine and proved that we were able to access the appropriate software and vSphere remotely so that the class knows they are able to perform work at home.
 
-Terms/Processes to Research 
-
 1. [LAN/WAN](https://github.com/nurit-cyber/sys255/wiki/Glossary)
 2. [Default Gateway](https://github.com/nurit-cyber/sys255/wiki/Glossary)
 3. [DHCP](https://github.com/nurit-cyber/sys255/wiki/Glossary)
 4. [Accessing Internet Protocol Properties](https://github.com/nurit-cyber/sys255/wiki/Glossary)
 5. [Changing host name](https://github.com/nurit-cyber/sys255/wiki/Glossary)
+
+**9/2**
+
+The class moved to configure their admin domain and server to the network and internet. After setting up the server and a reboot, the class adds the adds role and services to the server from server manager. Once the installation has completed, the class needs to configure the server to be the primary domain controller for the ".local" domain. In order to do so, the class promotes the system and creates a new forest. The class does not change the local domain name since it is internal. The class then tested if the users (local admin and regular user) were able to access the DNS server.
+
+The next lab 
+
+1. [ADDS/Active Directory and Domain Services](https://github.com/nurit-cyber/sys255/wiki/Glossary)
+2.
