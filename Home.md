@@ -6,16 +6,8 @@ In the next lab, the class accessed an on-prem virtual machine and proved that w
 
 Terms/Processes to Research 
 
-1. LAN/WAN: Local Area Network, Wide Area Network.
-2. Default Gateway: a gateway that sends traffic out of the network when a specific route is not designated. 
-3. DHCP: Dynamic Host Configuration Protocol is when a server assigns IP addresses and network parameters for each device on a network.
-3. Accessing Internet Protocol Properties
-   - Right click ethernet/wifi icon on bottom right corner
-   - Select “Open Network & Internet Settings”
-   - Select on which network/internet settings to access
-   - Select “Properties”
-4. Changing host name
-   - Right click on windows icon
-   - Select “Settings”
-   - Click “Rename” under “Computer”
-
+1. [LAN/WAN](https://github.com/nurit-cyber/sys255/wiki/Glossary)
+2. [Default Gateway](https://github.com/nurit-cyber/sys255/wiki/Glossary)
+3. [DHCP](https://github.com/nurit-cyber/sys255/wiki/Glossary)
+4. [Accessing Internet Protocol Properties](https://github.com/nurit-cyber/sys255/wiki/Glossary)
+5. [Changing host name](https://github.com/nurit-cyber/sys255/wiki/Glossary)
