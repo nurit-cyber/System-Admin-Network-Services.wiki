@@ -3,6 +3,7 @@ Accessing Internet Protocol Properties
  - Select “Open Network & Internet Settings”
  - Select on which network/internet settings to access
  - Select “Properties”
+
 Changing host name
  - Right click on windows icon
  - Select “Settings”
