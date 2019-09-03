@@ -1,3 +1,6 @@
  - LAN/WAN: Local Area Network, Wide Area Network.
  - Default Gateway: a gateway that sends traffic out of the network when a specific route is not designated. 
  - DHCP: Dynamic Host Configuration Protocol is when a server assigns IP addresses and network parameters for each device on a network.
+ - ADDS/Active Directory and Domain Services: a directory service established in Microsoft that can modify any directory-based problem and user-based problem
+ - TLD/Top Level Domain: the top level in DNS
+ - Authoritative Name Server: application that is able to implement a network service by allowing the user to communicate to the internal system and directory service. 
