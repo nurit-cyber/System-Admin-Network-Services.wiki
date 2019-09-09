@@ -1,3 +1,9 @@
+**9/9**
+
+Beginning to move into Linux terminals, the class set up CentOS, a basic beginner introduction OS to Linux. In order to set up Linux in the server the class set up in the previous classes, the class modified their CentOS VM using nmtui.
+
+
+
 **9/2**
 
 The class moved to configure their admin domain and server to the network and internet. After setting up the server and a reboot, the class adds the adds role and services to the server from server manager. Once the installation has completed, the class needs to configure the server to be the primary domain controller for the ".local" domain. In order to do so, the class promotes the system and creates a new forest. The class does not change the local domain name since it is internal. The class then tested if the users (local admin and regular user) were able to access the DNS server.
