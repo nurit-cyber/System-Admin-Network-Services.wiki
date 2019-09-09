@@ -6,7 +6,12 @@ Accessing Internet Protocol Properties
  - Select “Properties”
 
 **9/2**
-Changing host name
+Changing Host Name
  - Right click on windows icon
  - Select “Settings”
  - Click “Rename” under “Computer”
+
+**9/9**
+Find Domain IP and Host Name
+ - ipconfig /all
+ - nslookup
