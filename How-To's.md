@@ -15,10 +15,12 @@ Changing Host Name
 Find Domain IP and Host Name
  - ipconfig /all
  - nslookup
+
 Modify Connections in CentOS
  - Enter _nmtui_
  - Select to "Edit Connection" and select which connection
  - Click "OK" then "Back" then "Quit" when finished
+
 Add Privileged User
  - _adduser_ [name]
  - _passwd_ [name]
