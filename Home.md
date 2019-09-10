@@ -1,6 +1,6 @@
 **9/9**
 
-Beginning to move into Linux terminals, the class set up CentOS, a basic beginner introduction OS to Linux. In order to set up Linux in the server the class set up in the previous classes, the class modified their CentOS VM using nmtui.
+Beginning to move into Linux terminals, the class set up CentOS, a basic beginner introduction OS to Linux. In order to set up Linux in the server the class set up in the previous classes, the class modified their CentOS VM connection using nmtui. After the proper instructed connections stood in place, the class added a wheel group member.
 
 
 
