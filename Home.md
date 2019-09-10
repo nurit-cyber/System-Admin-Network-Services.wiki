@@ -2,7 +2,7 @@
 
 Beginning to move into Linux terminals, the class set up CentOS, a basic beginner introduction OS to Linux. In order to set up Linux in the server the class set up in the previous classes, the class modified their CentOS VM connection using nmtui. After the proper instructed connections stood in place, the class added a wheel group member. After double checking that the new Linux workstation is connected to the server, the class modified DNS modification on the admin workstation to establish an Address (A) and a reverse DNS (PTR) record. 
 
-
+Inside of the admin account, the class used SSH to remote inside of the CentOS VM and checked command history, hidden files, and the bash history. 
 
 **9/2**
 
