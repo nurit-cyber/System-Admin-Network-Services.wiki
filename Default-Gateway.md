@@ -1,0 +1,1 @@
+Default Gateway: a gateway that sends traffic out of the network when a specific route is not designated.
