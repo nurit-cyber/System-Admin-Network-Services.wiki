@@ -1,5 +1,8 @@
 **9/16**  
-In order to install PuTTY, which will be later used to remote into a device on the network, Internet Explorer Enhanced Security Configuration (IE ESC) needed to be turned off. This was found on the Server Manager page of the AD01 device. Then, once that security was turned off, PuTTY was successfully installed. After connecting with DHCP01, the class created a script called dhcpd.conf
+In order to install PuTTY, which will be later used to remote into a device on the network, Internet Explorer Enhanced Security Configuration (IE ESC) needed to be turned off. This was found on the Server Manager page of the AD01 device. Then, once that security was turned off, PuTTY was successfully installed. After connecting with DHCP01, the class created a script called dhcpd.conf  
+![image](https://user-images.githubusercontent.com/54545478/65394714-3f96f480-dd5f-11e9-8061-408a4453b1a0.png)  
+Executing the script, options for network configurations will be automatically configured, including DNS for the lease time set above. This followed the DHCP requirements for the network.  
+
 **9/9**  
 Beginning to move into Linux terminals, the class set up CentOS, a basic beginner introduction OS to Linux. In order to set up Linux in the server the class set up in the previous classes, the class modified their CentOS VM connection using nmtui. After the proper instructed connections stood in place, the class added a wheel group member. After double checking that the new Linux workstation is connected to the server, the class modified DNS modification on the admin workstation to establish an Address (A) and a reverse DNS (PTR) record.  
   
