@@ -1,0 +1,1 @@
+DHCP: Dynamic Host Configuration Protocol is when a server assigns IP addresses and network parameters for each device on a network.
