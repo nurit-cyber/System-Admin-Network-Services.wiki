@@ -1,0 +1,1 @@
+ADDS/Active Directory and Domain Services: a directory service established in Microsoft that can modify any directory-based problem and user-based problem. It can establish authentication and authorization on Windows OS and also provide a framework within other services.
