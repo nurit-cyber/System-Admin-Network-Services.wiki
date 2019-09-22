@@ -34,7 +34,7 @@ Ex: _chmod 764 file1_ - owner can rwx, group can rw, all users can r
 #### _usermod_ (user mode) to Modify Users  
 Ex: _usermod -aG SOC bob_ - append (a) _bob_ to _SOC_ Group (G)  
 Ex: _usermod -e 1 bob_ - sets _bob_'s expiration date (e) to _1_, which also disables the account  
-Ex: _usermod -f 50 bob_ - sets _20_ days after a password expire (f) before _bob_'s account is permanently disabled  
+Ex: _usermod -f 50 bob_ - sets _50_ days after a password expire (f) before _bob_'s account is permanently disabled  
 #### _su_ (switch user) to Test User Account  
 **Must have admin permissions**  
 Ex: _su - bob_ - switch current user (su) to _bob_'s account  
