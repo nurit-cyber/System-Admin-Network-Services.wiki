@@ -3,7 +3,7 @@ In order to install PuTTY, which will be later used to remote into a device on t
 ![image](https://user-images.githubusercontent.com/54545478/65394797-e24f7300-dd5f-11e9-9337-4091e40131e9.png)    
 Executing the script, options for network configurations will be automatically configured, including DNS for the lease time set above. This followed the DHCP requirements for the network.  
   
-After setting up an automation for the network requirements, the class worked on [Linux file permissions](https://github.com/nurit-cyber/sys255/wiki/ by adding users and groups and modifying permissions for files and directories. 
+After setting up an automation for the network requirements, the class worked on [Linux file permissions](https://github.com/nurit-cyber/sys255/wiki/Linux-File-Permissions) by adding users and groups and modifying permissions for files and directories. 
 **9/9**  
 Beginning to move into Linux terminals, the class set up CentOS, a basic beginner introduction OS to Linux. In order to set up Linux in the server the class set up in the previous classes, the class modified their CentOS VM connection using nmtui. After the proper instructed connections stood in place, the class added a wheel group member. After double checking that the new Linux workstation is connected to the server, the class modified DNS modification on the admin workstation to establish an Address (A) and a reverse DNS (PTR) record.  
   
