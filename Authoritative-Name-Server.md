@@ -1,0 +1,1 @@
+[Authoritative Name Server](https://www.dnsknowledge.com/whatis/authoritative-name-server/): application that is able to implement a network service by allowing the user to communicate to the internal system and directory service.
