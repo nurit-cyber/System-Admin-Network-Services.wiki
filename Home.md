@@ -69,6 +69,7 @@ In order to access the Server Manager on AD01, the class edited the AD01 VM thro
   
 Open AD01 VM, and in this ccase Server 2019 has already been installed. Select "Do this later" and enter a password following the prompts on the screen upon opening. Open Server Manager, but do not install Server Admin Center. Enter the following. _FW01 must be running._  
   
+    
     IP address: 10.0.5.5
     Netmask: 255.255.255.0
     Gateway: 10.0.5.2
@@ -106,7 +107,22 @@ The class will add a DNS Record to the Server Manager because AD01 cannot access
     Name: fw01-[name] 
     IP address: 10.0.5.2
   
-Upon a refresh 
+Upon a refresh ![image](https://user-images.githubusercontent.com/54545478/65450849-0ec0c900-de0c-11e9-8964-db73934b4f19.png), AD01 and FW01 should appear under Reverse Lookup Zones > 5.0.10.in-addr.arpa  
+### Create Named Domain Users on ad01  
+In order to create a named domain administrator account and a named non-privileged user account, the class has to go back into Server Manager.
+  
+    Server Manager > AD DS > AD01-[name] >> Active Directory Users and Computers
+    Active Directory Users and Computers > [name].local > Users >> New > User
+    First name: [first name]
+    Last name: [last name]
+    Full name: [first name] [last name] (ADM)
+    User logon name: [first].[lastname]-adm
+    Next > User must change password at next login: No
+  
+Add the new user to the Domain Admins group (User >> Add to a group > Domain Admins).  
+Follow the previous steps to create a non-privileged accounts without adding them to the Domain Admins group.  
+### Preparing wks01 to join yourname.local  
+Log into wks01
 ***  
 The next lab, on the local admin account, the class installed Wireshark to understand more in depth how the DNS server works. By setting up Wireshark to listen in on the network.  
   
