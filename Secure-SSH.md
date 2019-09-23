@@ -8,9 +8,7 @@
 1. Log into AD01    
 2. SSH into DHCP01 (login as "root")  
 3. Access should be denied  
-  
 4. Log into DHCP01    
 5. _cat /var/log/secure | grep "not met"_  
-6. Failed login should appear  
 ![image](https://user-images.githubusercontent.com/54545478/65431152-0013eb00-dde7-11e9-8d86-824b7d315443.png)
 
