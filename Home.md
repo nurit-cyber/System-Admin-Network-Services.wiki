@@ -1,4 +1,6 @@
-## 9/23 - ADDS (Create OU's and GPO's)  
+## 9/23 - ADDS and Group Policy (Create OU's and GPO's)  
+#### OU Structure Creation
+
 In learning ADDS, the class learned about creating OU (organizational units) and policies. To begin, sign in on AD01 and select the following 
   
      Server Manager > Tools > Active Directory Users and Computers > [name].local > New > Organizational Unit  
@@ -93,14 +95,15 @@ After the reboot, select:
   
     Restart destination server > yes
   
-After AD01 restarts once more, the class needs to promote the server to a domain controller, which can be done under Server Manager and selecting the flag in the right hand corner. Follow the prompts as the following. _Make sure to remember the DSRM password, which is used if something went horribly wrong._   
+#### Promotion
+After AD01 restarts once more, the class needs to promote the server to a domain controller, which can be done under Server Manager and selecting ![image](https://user-images.githubusercontent.com/54545478/65453322-f1422e00-de10-11e9-9b94-fead74692697.png). Follow the prompts as the following. _Make sure to remember the DSRM password, which is used if something went horribly wrong._   
   
     Deployment Configuration > Add a new forest
     Root domain name: [name].local
     Enter DSRM password
     Reboot
   
-### Adding a DNS Record  
+#### Adding a DNS Record  
 The class will add a DNS Record to the Server Manager because AD01 cannot access FW01. By doing so, users on AD01 using it as a DNS server will resolve to the FW01 domain as 10.0.5.2. The following will establish a forward lookup zone and reverse lookup zone
     
     Server Manager > DNS > AD01-[name] >> DNS Manager
@@ -125,7 +128,7 @@ In order to create a named domain administrator account and a named non-privileg
   
 Add the new user to the Domain Admins group (User >> Add to a group > Domain Admins).  
 Follow the previous steps to create a non-privileged accounts without adding them to the Domain Admins group.  
-### Preparing wks01 to join yourname.local  
+#### Preparing wks01 to join yourname.local  
 Log into wks01 and follow the previous steps to modifying network & internet connections.  
   
     IP address: 10.0.5.100
