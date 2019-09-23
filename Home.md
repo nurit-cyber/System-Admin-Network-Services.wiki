@@ -68,7 +68,7 @@ In order to access the Server Manager on AD01, the class edited the AD01 VM thro
     Settings > Network adapter 1: SYS-B-LAN-[name].[name]  
   
 Open AD01 VM, and in this ccase Server 2019 has already been installed. Select "Do this later" and enter a password following the prompts on the screen upon opening. Open Server Manager, but do not install Server Admin Center. Enter the following. _FW01 must be running._  
-![image](https://user-images.githubusercontent.com/54545478/65451953-2dc05a80-de0e-11e9-9401-f34ec3a86b58.png) > Network & Internet Settings > Change Connection Properties 
+> ![image](https://user-images.githubusercontent.com/54545478/65452184-aa533900-de0e-11e9-947a-272eda8128ea.png) > Network & Internet Settings > Change Connection Properties 
   
     IP address: 10.0.5.5
     Netmask: 255.255.255.0
@@ -122,7 +122,14 @@ In order to create a named domain administrator account and a named non-privileg
 Add the new user to the Domain Admins group (User >> Add to a group > Domain Admins).  
 Follow the previous steps to create a non-privileged accounts without adding them to the Domain Admins group.  
 ### Preparing wks01 to join yourname.local  
-Log into wks01
+Log into wks01 and follow the previous steps to modifying network & internet connections.  
+  
+    IP address: 10.0.5.100
+    Subnet mask: 255.255.255.0
+    Default gateway: 10.0.5.5
+    DNS: 10.0.5.5
+  
+Change the computer name to wks01-nurit and the domain to [name] and [first].[lastname]-adm. Follow the prompt to create a new password. Restart the computer.
 ***  
 The next lab, on the local admin account, the class installed Wireshark to understand more in depth how the DNS server works. By setting up Wireshark to listen in on the network.  
   
