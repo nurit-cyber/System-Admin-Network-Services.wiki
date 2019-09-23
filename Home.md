@@ -2,7 +2,7 @@
 #### OU Structure Creation
 In learning ADDS, the class learned about creating OU (organizational units) and policies. To begin, sign in on AD01 and select the following:   
 > Server Manager > Tools > Active Directory Users and Computers   
-[name].local >> New > Organizational Unit  
+> > [name].local >> New > Organizational Unit  
   
 In order to create another OU under that, just right click. In this case, under SYS255, create 3 sub-OU's (Accounts, Computers, Groups). The class then moved on to create more users in AD.   
 #### Create Users and Groups
@@ -18,13 +18,13 @@ In order to create a new user group and add users, select below:
 #### Group Policy - User & Creating a User Policy
 In order to create a new policy, go back to Server Manager. 
 > Server Manager > Tools > Group Policy Management  
-SYS255 > Create a GPO...  
-[Policy Name] >> Edit > Security Filtering  
+> > SYS255 > Create a GPO...  
+> > > [Policy Name] >> Edit > Security Filtering  
   
 Under "Security Filtering", remove "Authentication Users" and add the new group that was just created. By doing this, not every authenticated user will be bound by this policy, just the new group. An error message will pop up after hitting "Remove"; just hit "OK". After that, select the following:
 > Security Filtering > Properties > Delegation > Advanced  
-Apply group policy: Deny  
-Apply > OK
+> > Apply group policy: Deny  
+> > > Apply > OK
   
 The policy just created is going to be configured as a wallpaper policy. To modify the policy, select the following:
 > User Configuration > Policies > Desktop > Desktop > Desktop Wallpaper > policy setting 
@@ -60,7 +60,7 @@ The class worked on [Linux file permissions](https://github.com/nurit-cyber/sys2
 ## 9/9 - Linux (Setting up DHCP01)  
 Having access to their CentOS box, the class moves to set up the network connection using _nmtui_. After entering _nmtui_ in the terminal, a prompt appears in order to set up the connection. Select and enter the following for the sake of the specific lab. Unless specified, do not change anything.
 > Edit a connection > ens192  
-IPv4 CONFIGURATION: MANUAL > Show  
+> > IPv4 CONFIGURATION: MANUAL > Show  
   
     Addresses: 10.0.5.3/24
     Gateway: 10.0.5.2
@@ -71,7 +71,7 @@ IPv4 CONFIGURATION: MANUAL > Show
 
     Set system hostname: dhcp01-[name]  
 
->OK
+> OK
   
 After setting up the configuration, enter the _systemctl restart network_ into the terminal so that the changes will be implemented. 
   
@@ -105,12 +105,12 @@ Enter the following. _FW01 must be running._
     
 After the IP addresses are changed, set "Time: UTC-5:00 Eastern Time (US & Canada)" and the computer name:  
 > Settings > System > System Info > Computer name, domain, and workgroup settings  
-> ad01-[name]  
-> Reboot  
+> > ad01-[name]  
+> > > Reboot  
 #### Installing the ADDS Role  
 After the reboot, select:  
 > Server Manager > Manage > Add Roles and Features > ADDS > Add Features  
-Pick Active Directory Domain Services
+> > Pick Active Directory Domain Services
   
 ![image](https://user-images.githubusercontent.com/54545478/65452999-492c6500-de10-11e9-9255-f097bc735aae.png)
 > Restart destination server > yes
@@ -127,10 +127,13 @@ Reboot
 #### Adding a DNS Record  
 The class will add a DNS Record to the Server Manager because AD01 cannot access FW01. By doing so, users on AD01 using it as a DNS server will resolve to the FW01 domain as 10.0.5.2. The following will establish a forward lookup zone and reverse lookup zone
 > Server Manager > DNS > AD01-[name] >> DNS Manager  
-Create associated pointer (PTR) record > Add Host  
-DNS Manager > DNS > ad01-[name].[name].local > Reverse Lookup Zones >> New Zone  
-Network ID: 10.0.5 > Next  
-DNS Manager > DNS > ad01-[name].[name].local > Forward Lookup Zones > [name].local >> New Host  
+> > Create associated pointer (PTR) record > Add Host  
+> > > DNS Manager > DNS > ad01-[name].[name].local > Reverse Lookup Zones >> New Zone  
+
+    Network ID: 10.0.5  
+
+> Next
+> > DNS Manager > DNS > ad01-[name].[name].local > Forward Lookup Zones > [name].local >> New Host  
 
     Name: fw01-[name]   
     IP address: 10.0.5.2
@@ -139,7 +142,7 @@ Upon a refresh ![image](https://user-images.githubusercontent.com/54545478/65450
 ### Create Named Domain Users on ad01  
 In order to create a named domain administrator account and a named non-privileged user account, the class has to go back into Server Manager.
 > Server Manager > AD DS > AD01-[name] >> Active Directory Users and Computers
-Active Directory Users and Computers > [name].local > Users >> New > User  
+> > Active Directory Users and Computers > [name].local > Users >> New > User  
 
     First name: [first name]  
     Last name: [last name]  
