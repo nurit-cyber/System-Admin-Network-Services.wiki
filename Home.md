@@ -5,18 +5,20 @@ In learning ADDS, the class learned about creating OU (organizational units) and
 
      [name].local > New > Organizational Unit  
   
-In order to create another OU under that, just right click. The class then moved on to create more users in AD.  
-  
+In order to create another OU under that, just right click. In this case, under SYS255, create 3 sub-OU's (Accounts, Computers, Groups). The class then moved on to create more users in AD.   
+#### Create Users and Groups
+The class right clicks on the "Accounts" to create 3 new users.   
     New > User  
   
 When creating a new user, make sure to select below:  
-![image](https://user-images.githubusercontent.com/54545478/65432157-b9bf8b80-dde8-11e9-9ab1-4f8a5a14eb2b.png)  
+![image](https://user-images.githubusercontent.com/54545478/65454276-c6f17000-de12-11e9-9557-5480e892b77a.png)  
+In this case, however, do not select the checkbox.  
 Select "New" once more and create a global security group to add some users in, and right click on the new OU and create a GPO (group policy) and add the newly created group and remove all users. Edit the GPO and select:  
   
     User Configuration > Policies > Desktop > Desktop > Desktop Wallpaper  
   
 Make sure you have created a wallpaper folder and have shared it to the group who is affected by this policy before continuing. Once editing the policy setting, apply the wallpaper policy as:
-> \\[admin computer]\[Folder]\File  
+> \\\\[admin computer]\[Folder]\[File]  
   
 Create another GPO to hide last log-ins, now under SYS255 > Computers, and edit the GPO by selecting:  
   
