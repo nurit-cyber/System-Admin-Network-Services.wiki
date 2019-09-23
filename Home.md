@@ -1,3 +1,5 @@
+### 9/23  
+
 ### 9/16  
 In order to install PuTTY, which will be later used to remote into a device on the network, Internet Explorer Enhanced Security Configuration (IE ESC) needed to be turned off. This was found on the Server Manager page of the AD01 device. Then, once that security was turned off, PuTTY was successfully installed. After connecting with DHCP01, the class created a script called dhcpd.conf  
 ![image](https://user-images.githubusercontent.com/54545478/65394797-e24f7300-dd5f-11e9-9337-4091e40131e9.png)    
