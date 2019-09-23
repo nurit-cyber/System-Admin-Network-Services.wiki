@@ -1,9 +1,9 @@
 ## 9/23 - ADDS and Group Policy (Create OU's and GPO's)  
 #### OU Structure Creation
+In learning ADDS, the class learned about creating OU (organizational units) and policies. To begin, sign in on AD01 and select the following:   
+![image](https://user-images.githubusercontent.com/54545478/65453971-36b32b00-de12-11e9-90e8-f414b5afe17f.png)
 
-In learning ADDS, the class learned about creating OU (organizational units) and policies. To begin, sign in on AD01 and select the following 
-  
-     Server Manager > Tools > Active Directory Users and Computers > [name].local > New > Organizational Unit  
+     [name].local > New > Organizational Unit  
   
 In order to create another OU under that, just right click. The class then moved on to create more users in AD.  
   
@@ -15,7 +15,10 @@ Select "New" once more and create a global security group to add some users in, 
   
     User Configuration > Policies > Desktop > Desktop > Desktop Wallpaper  
   
-Make sure you have created a wallpaper folder and have shared it to the group who is affected by this policy before continuing. Once editing the policy setting, apply the wallpaper policy as \\[admin computer]\[Folder]\File. Create another GPO to hide last log-ins, now under SYS255 > Computers, and edit the GPO by selecting:  
+Make sure you have created a wallpaper folder and have shared it to the group who is affected by this policy before continuing. Once editing the policy setting, apply the wallpaper policy as:
+> \\[admin computer]\[Folder]\File  
+  
+Create another GPO to hide last log-ins, now under SYS255 > Computers, and edit the GPO by selecting:  
   
     Computer Configuration > Policies > Windows Settings > Security Settings > Local Policies > Security Options > Interactive logon: Don't display last signed-in  
   
