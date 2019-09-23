@@ -68,8 +68,8 @@ In order to access the Server Manager on AD01, the class edited the AD01 VM thro
     Settings > Network adapter 1: SYS-B-LAN-[name].[name]  
   
 Open AD01 VM, and in this ccase Server 2019 has already been installed. Select "Do this later" and enter a password following the prompts on the screen upon opening. Open Server Manager, but do not install Server Admin Center. Enter the following. _FW01 must be running._  
+![image](https://user-images.githubusercontent.com/54545478/65451953-2dc05a80-de0e-11e9-9401-f34ec3a86b58.png) > Network & Internet Settings > Change Connection Properties 
   
-    
     IP address: 10.0.5.5
     Netmask: 255.255.255.0
     Gateway: 10.0.5.2
