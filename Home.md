@@ -1,25 +1,44 @@
 ## 9/23 - ADDS and Group Policy (Create OU's and GPO's)  
 #### OU Structure Creation
 In learning ADDS, the class learned about creating OU (organizational units) and policies. To begin, sign in on AD01 and select the following:   
-![image](https://user-images.githubusercontent.com/54545478/65453971-36b32b00-de12-11e9-90e8-f414b5afe17f.png)
-
-     [name].local > New > Organizational Unit  
+  
+    Server Manager > Tools > Active Directory Users and Computers 
+    [name].local >> New > Organizational Unit  
   
 In order to create another OU under that, just right click. In this case, under SYS255, create 3 sub-OU's (Accounts, Computers, Groups). The class then moved on to create more users in AD.   
 #### Create Users and Groups
-The class right clicks on the "Accounts" to create 3 new users.   
-    New > User  
+In order to create new users under "Accounts":   
   
-When creating a new user, make sure to select below:  
-![image](https://user-images.githubusercontent.com/54545478/65454276-c6f17000-de12-11e9-9557-5480e892b77a.png)  
-In this case, however, do not select the checkbox.  
-Select "New" once more and create a global security group to add some users in, and right click on the new OU and create a GPO (group policy) and add the newly created group and remove all users. Edit the GPO and select:  
+    SYS255 > Accounts >> New > User  
   
-    User Configuration > Policies > Desktop > Desktop > Desktop Wallpaper  
+When creating a new user, make sure to select ![image](https://user-images.githubusercontent.com/54545478/65454276-c6f17000-de12-11e9-9557-5480e892b77a.png). In this case, however, do not select the checkbox.    
   
-Make sure you have created a wallpaper folder and have shared it to the group who is affected by this policy before continuing. Once editing the policy setting, apply the wallpaper policy as:
-> \\\\[admin computer]\[Folder]\[File]  
+In order to create a new user group and add users, select below:
   
+    SYS255 >> New > Group
+    [group name] >> Properties > Members
+  
+#### Group Policy - User & Creating a User Policy
+In order to create a new policy, go back to Server Manager. 
+  
+    Server Manager > Tools > Group Policy Management
+    SYS255 > Create a GPO...
+    [Policy Name] >> Edit > Security Filtering
+  
+Under "Security Filtering", remove "Authentication Users" and add the new group that was just created. By doing this, not every authenticated user will be bound by this policy, just the new group. An error message will pop up after hitting "Remove"; just hit "OK". After that, select the following:
+  
+    Security Filtering > Properties > Delegation > Advanced
+    Apply group policy: Deny
+    Apply > OK
+  
+The policy just created is going to be configured as a wallpaper policy. To modify the policy, select the following:
+  
+    User Configuration > Policies > Desktop > Desktop > Desktop Wallpaper > policy setting 
+  
+Once editing the policy setting, apply the wallpaper policy as:
+> \\\\AD01-[NAME]\[Folder]\[File]  
+  
+_Make sure you have created a wallpaper folder and have shared it to the group who is affected by this policy before continuing._  
 Create another GPO to hide last log-ins, now under SYS255 > Computers, and edit the GPO by selecting:  
   
     Computer Configuration > Policies > Windows Settings > Security Settings > Local Policies > Security Options > Interactive logon: Don't display last signed-in  
