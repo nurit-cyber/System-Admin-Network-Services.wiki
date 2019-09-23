@@ -1,9 +1,17 @@
 ### 9/23  
-In learning ADDS, the class learned about creating OU (organizational units) and policies. Under "Tools" in Server Manager, select "Active Directory Users and Computers". Once the tab appears, right click on the ".local" name and select "New" and "Organizational Unit". Under the new OU, when creating "New" > "User", make sure to select below:  
+In learning ADDS, the class learned about creating OU (organizational units) and policies. To begin, sign in on AD01 and select the following 
+  
+     Server Manager > Tools > Active Directory Users and Computers > [name].local > New > Organizational Unit  
+  
+In order to create another OU under that, just right click. The class then moved on to create more users in AD.  
+  
+    New > User  
+  
+When creating a new user, make sure to select below:  
 ![image](https://user-images.githubusercontent.com/54545478/65432157-b9bf8b80-dde8-11e9-9ab1-4f8a5a14eb2b.png)  
 Select "New" once more and create a global security group to add some users in, and right click on the new OU and create a GPO (group policy) and add the newly created group and remove all users. Edit the GPO and select:  
   
-    User Configuration > Policies > Desktop > Desktop > Desktop Wallpaper.  
+    User Configuration > Policies > Desktop > Desktop > Desktop Wallpaper  
   
 Make sure you have created a wallpaper folder and have shared it to the group who is affected by this policy before continuing. Once editing the policy setting, apply the wallpaper policy as \\[admin computer]\[Folder]\File. Create another GPO to hide last log-ins, now under SYS255 > Computers, and edit the GPO by selecting:  
   
@@ -12,7 +20,11 @@ Make sure you have created a wallpaper folder and have shared it to the group wh
 Then, select "Define this policy setting" and hit enable. 
   
 ### 9/16  
-In order to install PuTTY, which will be later used to remote into a device on the network, Internet Explorer Enhanced Security Configuration (IE ESC) needed to be turned off. This was found on the Server Manager page of the AD01 device. Then, once that security was turned off, PuTTY was successfully installed. After connecting with DHCP01, the class created a script called dhcpd.conf  
+In order to install PuTTY, which will be later used to remote into a device on the network, Internet Explorer Enhanced Security Configuration (IE ESC) needed to be turned off.  
+  
+    AD01 > Server Manager > Local Host > IE Enhanced Security Configuration > Off  
+  
+Once that security was turned off, PuTTY was successfully installed. After connecting with DHCP01 through PuTTY, the class created a script called dhcpd.conf  
 ![image](https://user-images.githubusercontent.com/54545478/65394797-e24f7300-dd5f-11e9-9337-4091e40131e9.png)    
 Executing the script, options for network configurations will be automatically configured, including DNS for the lease time set above. This followed the DHCP requirements for the network.  
   
