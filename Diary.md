@@ -1,4 +1,4 @@
-### 9/23  
+## 9/23 - ADDS (Create OU's and GPO's)  
 In learning ADDS, the class learned about creating OU (organizational units) and policies. To begin, sign in on AD01 and select the following 
   
      Server Manager > Tools > Active Directory Users and Computers > [name].local > New > Organizational Unit  
@@ -19,25 +19,95 @@ Make sure you have created a wallpaper folder and have shared it to the group wh
   
 Then, select "Define this policy setting" and hit enable. 
   
-### 9/16  
+## 9/16 - DHCP (Create a Script for DHCP)  
 In order to install PuTTY, which will be later used to remote into a device on the network, Internet Explorer Enhanced Security Configuration (IE ESC) needed to be turned off.  
   
-    AD01 > Server Manager > Local Host > IE Enhanced Security Configuration > Off  
+    AD01 > Server Manager > Local Server > IE Enhanced Security Configuration > Off  
   
 Once that security was turned off, PuTTY was successfully installed. After connecting with DHCP01 through PuTTY, the class created a script called dhcpd.conf  
 ![image](https://user-images.githubusercontent.com/54545478/65394797-e24f7300-dd5f-11e9-9337-4091e40131e9.png)    
-Executing the script, options for network configurations will be automatically configured, including DNS for the lease time set above. This followed the DHCP requirements for the network.  
+Executing the script, options for network configurations will be automatically configured, including DNS for the lease time set above. This followed the DHCP requirements for the network. To execute type the following under root privileges. This will allow the script to run at boot and enable the firewall so that ICMP and SSH requests can enter.  
   
-After setting up an automation for the network requirements, the class worked on [Linux file permissions](https://github.com/nurit-cyber/sys255/wiki/Linux-File-Permissions) by adding users and groups and modifying permissions for files and directories.  
+    systemctl start dhcpd
+    systemctl enable dhcpd
+    firewall-cmd --list-all
+    firewall-cmd --add-service=dhcp --permanent
+    firewall -cmd --reload  
+    
+The permanent flag is important. Without it, all firewall changes will be lost, and be sure to reload the firewall so that the changes are implemented.  
+*** 
+The class worked on [Linux file permissions](https://github.com/nurit-cyber/sys255/wiki/Linux-File-Permissions) by adding users and groups and modifying permissions for files and directories.  
   
-### 9/9  
-Beginning to move into Linux terminals, the class set up CentOS, a basic beginner introduction OS to Linux. In order to set up Linux in the server the class set up in the previous classes, the class modified their CentOS VM connection using nmtui. After the proper instructed connections stood in place, the class added a wheel group member. After double checking that the new Linux workstation is connected to the server, the class modified DNS modification on the admin workstation to establish an Address (A) and a reverse DNS (PTR) record.  
+## 9/9 - Linux (Setting up DHCP01)  
+Having access to their CentOS box, the class moves to set up the network connection using _nmtui_. After entering _nmtui_ in the terminal, a prompt appears in order to set up the connection. Select and enter the following for the sake of the specific lab. Unless specified, do not change anything
   
-Inside of the admin account, the class used SSH to remote inside of the CentOS VM and checked command history, hidden files, and the bash history.  
+    Edit a connection > ens192  
+    IPv4 CONFIGURATION: MANUAL > Show > Addresses: 10.0.5.3/24 > Gateway: 10.0.5.2 > DNS Servers: 10.0.5.5 > Search domains: [name].local  
+    OK > Back
+    Set system hostname: dhcp01-[name]
+    OK
   
-### 9/2  
-The class moved to configure their admin domain and server to the network and internet. After setting up the server and a reboot, the class adds the adds role and services to the server from server manager. Once the installation has completed, the class needs to configure the server to be the primary domain controller for the ".local" domain. In order to do so, the class promotes the system and creates a new forest. The class does not change the local domain name since it is internal. The class then tested if the users (local admin and regular user) were able to access the DNS server.  
+After setting up the configuration, enter the _systemctl restart network_ into the terminal so that the changes will be implemented. 
   
+The class then adds a user in CentOS, and then adds the user to a group:  
+  
+    useradd [name]
+    passwd [name]
+    usermod -aG wheel [name]
+  
+After setting up the new Linux box, the class moves to AD01 and SSH iinto the Linux box:
+  
+    ssh [name]@dhcp01-[name]
+    history | head -n 10 
+    ls -la
+    cat .bash_history  
+  
+## 9/2 - ADDS (Using Server 2019, ADDS, and DNS)  
+In order to access the Server Manager on AD01, the class edited the AD01 VM through vSphere.  
+  
+    Settings > Network adapter 1: SYS-B-LAN-[name].[name]  
+  
+Open AD01 VM, and in this ccase Server 2019 has already been installed. Select "Do this later" and enter a password following the prompts on the screen upon opening. Open Server Manager, but do not install Server Admin Center. Enter the following. _FW01 must be running._  
+  
+    IP address: 10.0.5.5
+    Netmask: 255.255.255.0
+    Gateway: 10.0.5.2
+    DNS: 10.0.5.2
+    Discoverable on network: Yes
+  
+After the IP addresses are changed, set "Time: UTC-5:00 Eastern Time (US & Canada)" and the computer name:  
+  
+    Settings > System > System Info > Computer name, domain, and workgroup settings
+    ad01-[name]
+    reboot  
+  
+After the reboot, select:  
+  
+    Server Manager > Manage > Add Roles and Features > ADDS > Add Features
+    Pick Active Directory Domain Services
+    Select server roles > Server Roles > File and Storage Service > Include management tools > Add Features
+    Restart destination server > yes
+  
+After AD01 restarts once more, the class needs to promote the server to a domain controller, which can be done under Server Manager and selecting the flag in the right hand corner. Follow the prompts as the following. _Make sure to remember the DSRM password, which is used if something went horribly wrong._   
+  
+    Deployment Configuration > Add a new forest
+    Root domain name: [name].local
+    Enter DSRM password
+    Reboot
+  
+### Adding a DNS Record  
+The class will add a DNS Record to the Server Manager because AD01 cannot access FW01. By doing so, users on AD01 using it as a DNS server will resolve to the FW01 domain as 10.0.5.2. The following will establish a forward lookup zone and reverse lookup zone
+    
+    Server Manager > DNS > AD01-[name] >> DNS Manager
+    Create associated pointer (PTR) record > Add Host
+    DNS Manager > DNS > ad01-[name].[name].local > Reverse Lookup Zones >> New Zone
+    Network ID: 10.0.5 > Next
+    DNS Manager > DNS > ad01-[name].[name].local > Forward Lookup Zones > [name].local >> New Host
+    Name: fw01-[name] 
+    IP address: 10.0.5.2
+  
+Upon a refresh 
+***  
 The next lab, on the local admin account, the class installed Wireshark to understand more in depth how the DNS server works. By setting up Wireshark to listen in on the network.  
   
 1. [ADDS](https://github.com/nurit-cyber/sys255/wiki/ADDS)
