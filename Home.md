@@ -36,7 +36,7 @@ The policy just created is going to be configured as a wallpaper policy. To modi
     User Configuration > Policies > Desktop > Desktop > Desktop Wallpaper > policy setting 
   
 Once editing the policy setting, apply the wallpaper policy as:
-> \\\\AD01-[NAME]\[Folder]\[File]  
+> \\\\AD01-[NAME]\\[Folder]\\[File]  
   
 _Make sure you have created a wallpaper folder and have shared it to the group who is affected by this policy before continuing._  
 Create another GPO to hide last log-ins, now under SYS255 > Computers, and edit the GPO by selecting:  
