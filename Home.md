@@ -122,7 +122,7 @@ After AD01 restarts once more, the class needs to promote the server to a domain
     Root domain name: [name].local  
 
 > Enter DSRM password  
-Reboot
+> > Reboot
   
 #### Adding a DNS Record  
 The class will add a DNS Record to the Server Manager because AD01 cannot access FW01. By doing so, users on AD01 using it as a DNS server will resolve to the FW01 domain as 10.0.5.2. The following will establish a forward lookup zone and reverse lookup zone
