@@ -50,6 +50,7 @@ Login to wks01 and search up fw01's IP address
 >> RFC1918 Networks > Uncheck "Block private networks from entering via WAN  
 > System Wizard > Set Root Password
 
+***
 In the next lab, the class accessed an on-prem virtual machine and proved that we were able to access the appropriate software and vSphere remotely so that the class knows they are able to perform work at home.  
   
 1. [LAN/WAN](https://github.com/nurit-cyber/sys255/wiki/LAN-WAN)
