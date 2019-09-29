@@ -174,7 +174,9 @@ The next lab, on the local admin account, the class installed Wireshark to under
 3. [Authoritative Name Server](https://github.com/nurit-cyber/sys255/wiki/Authoritative-Name-Server)
   
 ### 8/26  
-In the first lab, the class created a network on a program called [vSphere](https://vcenter01.cyber.local), which is similar to a virtual machine. The network composed of a linux server that hosted a workstation and an OpnSense firewall. The class began by setting up the firewall (fw01) through OpnSense and then setting the network mask through vSphere of both the firewall (fw01) and the workstation (wks01) so that the workstation (wks01) may connect to the internet. 
+In the first lab, the class created a network on a program called [vSphere](https://vcenter01.cyber.local), which is similar to a virtual machine. The network composed of a linux server that hosted a workstation and an OpnSense firewall. 
+#### Assign Interfaces
+The class began by setting up the firewall (fw01) through OpnSense and then setting the network mask through vSphere of both the firewall (fw01) and the workstation (wks01) so that the workstation (wks01) may connect to the internet. 
 > fw01-sys255-[name] > Edit Settings > Network adapter 2 > SYS255-B-LAN-[name]  
 
 Open the firewall on a VM. When the screen appears as so, select 1:  
@@ -184,9 +186,45 @@ Open the firewall on a VM. When the screen appears as so, select 1:
 > LAN should be changed to em1  
 > Optional interface: "Enter"  
 
-Should appear as so:
+Should appear as so:  
+![image](https://user-images.githubusercontent.com/54545478/65840146-3e2b7600-e2e3-11e9-823e-0bac8fd319f4.png)
 
-  
+#### Set interface IP address
+> Select option 2 > 2 > Not DHCP to configure WAN IPv4 > Enter assigned IP: 10.0.17.161 > /24 submask  
+>> Upstream gateway for WAN is 10.0.17.2 > Gateway as IPv4 server name  
+>>> No IPv6 > No DHCP > Enter > No to HTTP for GUI  
+
+> Select option 2 > 1 > LAN IP: 10.0.5.2 > /24 > No upstream gateway  
+> Enter > No DHCP > Enter > No LAN DHCP Server > No HTTP
+
+#### Windows 10 - wks01
+Edit IPv4 Properties:  
+> ![image](https://user-images.githubusercontent.com/54545478/65452184-aa533900-de0e-11e9-947a-272eda8128ea.png) > Network & Internet Settings > Change Connection Properties  
+
+    IP: 10.0.5.100
+    Subnet Mask: 255.255.255.0
+    Default Gateway: 10.0.5.2
+
+> Use the following DNS server addresses 
+
+    Preferred DNS server: 10.0.5.2
+
+> Settings > System > About > System Info > Computer name, domain, and workgroup settings > Change
+
+    wks01-[name]
+
+#### fw01 gui configuration
+Login to wks01 and search up fw01's IP address
+> root/Ch@mpl@1n!19  
+> System Wizard > General Information  
+
+    Hostname: fw1-[name]
+    Domain: [name].local
+
+> System Wizard > Configure WAN Interface  
+>> RFC1918 Networks > Uncheck "Block private networks from entering via WAN  
+> System Wizard > Set Root Password
+
 In the next lab, the class accessed an on-prem virtual machine and proved that we were able to access the appropriate software and vSphere remotely so that the class knows they are able to perform work at home.  
   
 1. [LAN/WAN](https://github.com/nurit-cyber/sys255/wiki/LAN-WAN)
