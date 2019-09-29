@@ -177,12 +177,12 @@ The next lab, on the local admin account, the class installed Wireshark to under
 In the first lab, the class created a network on a program called [vSphere](https://vcenter01.cyber.local), which is similar to a virtual machine. The network composed of a linux server that hosted a workstation and an OpnSense firewall. The class began by setting up the firewall (fw01) through OpnSense and then setting the network mask through vSphere of both the firewall (fw01) and the workstation (wks01) so that the workstation (wks01) may connect to the internet. 
 > fw01-sys255-[name] > Edit Settings > Network adapter 2 > SYS255-B-LAN-[name]  
 
-Open the firewall on a VM. When the screen appears as so, select 1:
-
-> Do not configure VLANs
-> WAN should be changed to em0
-> LAN should be changed to em1
-> Optional interface: "Enter"
+Open the firewall on a VM. When the screen appears as so, select 1:  
+![image](https://user-images.githubusercontent.com/54545478/65840136-1cca8a00-e2e3-11e9-9c95-170170d32aa8.png)  
+> Do not configure VLANs  
+> WAN should be changed to em0  
+> LAN should be changed to em1  
+> Optional interface: "Enter"  
 
 Should appear as so:
 
