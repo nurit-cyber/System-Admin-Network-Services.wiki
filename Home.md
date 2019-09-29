@@ -1,4 +1,4 @@
-## 8/26  
+## 8/26 - Virtual Firewall and Windows 10 Configuration
 In the first lab, the class created a network on a program called [vSphere](https://vcenter01.cyber.local), which is similar to a virtual machine. The network composed of a linux server that hosted a workstation and an OpnSense firewall. 
 #### Assign Interfaces
 The class began by setting up the firewall (fw01) through OpnSense and then setting the network mask through vSphere of both the firewall (fw01) and the workstation (wks01) so that the workstation (wks01) may connect to the internet. 
