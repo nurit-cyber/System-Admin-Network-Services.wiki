@@ -56,6 +56,8 @@ Executing the script, options for network configurations will be automatically c
 The permanent flag is important. Without it, all firewall changes will be lost, and be sure to reload the firewall so that the changes are implemented.  
 *** 
 The class worked on [Linux file permissions](https://github.com/nurit-cyber/sys255/wiki/Linux-File-Permissions) by adding users and groups and modifying permissions for files and directories.  
+***
+The class also worked on [Securing SSH](https://github.com/nurit-cyber/sys255/wiki/Secure-SSH) by accessing our CentOS workstation.
   
 ## 9/9 - Linux (Setting up DHCP01)  
 Having access to their CentOS box, the class moves to set up the network connection using _nmtui_. After entering _nmtui_ in the terminal, a prompt appears in order to set up the connection. Select and enter the following for the sake of the specific lab. Unless specified, do not change anything.
@@ -81,7 +83,7 @@ The class then adds a user in CentOS, and then adds the user to a group:
     passwd [name]
     usermod -aG wheel [name]
   
-After setting up the new Linux box, the class moves to AD01 and SSH iinto the Linux box:
+After setting up the new Linux box, the class moves to AD01 and SSH into the Linux box:
   
     ssh [name]@dhcp01-[name]
     history | head -n 10 
@@ -172,7 +174,18 @@ The next lab, on the local admin account, the class installed Wireshark to under
 3. [Authoritative Name Server](https://github.com/nurit-cyber/sys255/wiki/Authoritative-Name-Server)
   
 ### 8/26  
-In the first lab, the class created a network on a program called [vSphere](https://vcenter01.cyber.local), which is similar to a virtual machine. The network composed of a linux server that hosted a workstation and an OpnSense firewall. The class began by setting up the firewall through OpnSense and then setting the network mask through vSphere of both the firewall and the workstation so that the workstation may connect to the internet. Then, the class proved that they were able to access the internet through this virtual machine.  
+In the first lab, the class created a network on a program called [vSphere](https://vcenter01.cyber.local), which is similar to a virtual machine. The network composed of a linux server that hosted a workstation and an OpnSense firewall. The class began by setting up the firewall (fw01) through OpnSense and then setting the network mask through vSphere of both the firewall (fw01) and the workstation (wks01) so that the workstation (wks01) may connect to the internet. 
+> fw01-sys255-[name] > Edit Settings > Network adapter 2 > SYS255-B-LAN-[name]  
+
+Open the firewall on a VM. When the screen appears as so, select 1:
+
+> Do not configure VLANs
+> WAN should be changed to em0
+> LAN should be changed to em1
+> Optional interface: "Enter"
+
+Should appear as so:
+
   
 In the next lab, the class accessed an on-prem virtual machine and proved that we were able to access the appropriate software and vSphere remotely so that the class knows they are able to perform work at home.  
   
