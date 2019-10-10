@@ -59,6 +59,37 @@ The class worked on [Linux file permissions](https://github.com/nurit-cyber/sys2
 ***
 The class also worked on [Securing SSH](https://github.com/nurit-cyber/sys255/wiki/Secure-SSH) by accessing our CentOS workstation.
 
+## 9/9 - Linux (Setting up DHCP01)  
+Having access to their CentOS box, the class moves to set up the network connection using _nmtui_. After entering _nmtui_ in the terminal, a prompt appears in order to set up the connection. Select and enter the following for the sake of the specific lab. Unless specified, do not change anything.
+> Edit a connection > ens192  
+> > IPv4 CONFIGURATION: MANUAL > Show  
+  
+    Addresses: 10.0.5.3/24
+    Gateway: 10.0.5.2
+    DNS Servers: 10.0.5.5
+    Search domains: [name].local  
+
+> OK > Back  
+
+    Set system hostname: dhcp01-[name]  
+
+> OK
+  
+After setting up the configuration, enter the _systemctl restart network_ into the terminal so that the changes will be implemented. 
+  
+The class then adds a user in CentOS, and then adds the user to a group:  
+  
+    useradd [name]
+    passwd [name]
+    usermod -aG wheel [name]
+  
+After setting up the new Linux box, the class moves to AD01 and SSH into the Linux box:
+  
+    ssh [name]@dhcp01-[name]
+    history | head -n 10 
+    ls -la
+    cat .bash_history  
+
 ## 9/2 - ADDS (Using Server 2019, ADDS, and DNS)  
 In order to access the Server Manager on AD01, the class edited the AD01 VM through vSphere.  
 > Settings > Network adapter 1: SYS-B-LAN-[name].[name]  
@@ -141,37 +172,6 @@ The next lab, on the local admin account, the class installed Wireshark to under
 1. [ADDS](https://github.com/nurit-cyber/sys255/wiki/ADDS)
 2. [TLD](https://github.com/nurit-cyber/sys255/wiki/TLD)
 3. [Authoritative Name Server](https://github.com/nurit-cyber/sys255/wiki/Authoritative-Name-Server)
- 
-## 9/9 - Linux (Setting up DHCP01)  
-Having access to their CentOS box, the class moves to set up the network connection using _nmtui_. After entering _nmtui_ in the terminal, a prompt appears in order to set up the connection. Select and enter the following for the sake of the specific lab. Unless specified, do not change anything.
-> Edit a connection > ens192  
-> > IPv4 CONFIGURATION: MANUAL > Show  
-  
-    Addresses: 10.0.5.3/24
-    Gateway: 10.0.5.2
-    DNS Servers: 10.0.5.5
-    Search domains: [name].local  
-
-> OK > Back  
-
-    Set system hostname: dhcp01-[name]  
-
-> OK
-  
-After setting up the configuration, enter the _systemctl restart network_ into the terminal so that the changes will be implemented. 
-  
-The class then adds a user in CentOS, and then adds the user to a group:  
-  
-    useradd [name]
-    passwd [name]
-    usermod -aG wheel [name]
-  
-After setting up the new Linux box, the class moves to AD01 and SSH into the Linux box:
-  
-    ssh [name]@dhcp01-[name]
-    history | head -n 10 
-    ls -la
-    cat .bash_history  
 
 ## 8/26 - Virtual Firewall and Windows 10 Configuration
 In the first lab, the class created a network on a program called [vSphere](https://vcenter01.cyber.local), which is similar to a virtual machine. The network composed of a linux server that hosted a workstation and an OpnSense firewall. 
