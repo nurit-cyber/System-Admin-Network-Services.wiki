@@ -7,8 +7,8 @@ Setting up GPO
 >> Add > Sales-Users  
 >>> Remove > All Authenticated Users  
 >>>> Group Policy Management > [New GPO] >> Edit  
-> User Configuration > Preferences > Windows Settings > Drive Maps  
->> Drive Maps >> New > Mapped Drive > General  
+>>>>> User Configuration > Preferences > Windows Settings > Drive Maps  
+>>>>>> Drive Maps >> New > Mapped Drive > General  
 
     Location: \\FS01-Nurit\Sales
     Label as: Sales
