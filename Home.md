@@ -1,62 +1,64 @@
-## 8/26 - Virtual Firewall and Windows 10 Configuration
-In the first lab, the class created a network on a program called [vSphere](https://vcenter01.cyber.local), which is similar to a virtual machine. The network composed of a linux server that hosted a workstation and an OpnSense firewall. 
-#### Assign Interfaces
-The class began by setting up the firewall (fw01) through OpnSense and then setting the network mask through vSphere of both the firewall (fw01) and the workstation (wks01) so that the workstation (wks01) may connect to the internet. 
-> fw01-sys255-[name] > Edit Settings > Network adapter 2 > SYS255-B-LAN-[name]  
-
-Open the firewall on a VM. When the screen appears as so, select 1:  
-![image](https://user-images.githubusercontent.com/54545478/65840136-1cca8a00-e2e3-11e9-9c95-170170d32aa8.png)  
-> Do not configure VLANs  
-> WAN should be changed to em0  
-> LAN should be changed to em1  
-> Optional interface: "Enter"  
-
-Should appear as so:  
-![image](https://user-images.githubusercontent.com/54545478/65840146-3e2b7600-e2e3-11e9-823e-0bac8fd319f4.png)
-
-#### Set interface IP address
-> Select option 2 > 2 > Not DHCP to configure WAN IPv4 > Enter assigned IP: 10.0.17.161 > /24 submask  
->> Upstream gateway for WAN is 10.0.17.2 > Gateway as IPv4 server name  
->>> No IPv6 > No DHCP > Enter > No to HTTP for GUI  
-
-> Select option 2 > 1 > LAN IP: 10.0.5.2 > /24 > No upstream gateway  
-> Enter > No DHCP > Enter > No LAN DHCP Server > No HTTP
-
-#### Windows 10 - wks01
-Edit IPv4 Properties:  
-> ![image](https://user-images.githubusercontent.com/54545478/65452184-aa533900-de0e-11e9-947a-272eda8128ea.png) > Network & Internet Settings > Change Connection Properties  
-
-    IP: 10.0.5.100
-    Subnet Mask: 255.255.255.0
-    Default Gateway: 10.0.5.2
-
-> Use the following DNS server addresses 
-
-    Preferred DNS server: 10.0.5.2
-
-> Settings > System > About > System Info > Computer name, domain, and workgroup settings > Change
-
-    wks01-[name]
-
-#### fw01 gui configuration
-Login to wks01 and search up fw01's IP address
-> root/Ch@mpl@1n!19  
-> System Wizard > General Information  
-
-    Hostname: fw1-[name]
-    Domain: [name].local
-
-> System Wizard > Configure WAN Interface  
->> RFC1918 Networks > Uncheck "Block private networks from entering via WAN  
-> System Wizard > Set Root Password
-
-***
-In the next lab, the class accessed an on-prem virtual machine and proved that we were able to access the appropriate software and vSphere remotely so that the class knows they are able to perform work at home.  
+## 9/23 - ADDS and Group Policy (Create OU's and GPO's)  
+#### OU Structure Creation
+In learning ADDS, the class learned about creating OU (organizational units) and policies. To begin, sign in on AD01 and select the following:   
+> Server Manager > Tools > Active Directory Users and Computers   
+> > [name].local >> New > Organizational Unit  
   
-1. [LAN/WAN](https://github.com/nurit-cyber/sys255/wiki/LAN-WAN)
-2. [Default Gateway](https://github.com/nurit-cyber/sys255/wiki/Default-Gateway)
-3. [DHCP](https://github.com/nurit-cyber/sys255/wiki/DHCP) 
- 
+In order to create another OU under that, just right click. In this case, under SYS255, create 3 sub-OU's (Accounts, Computers, Groups). The class then moved on to create more users in AD.   
+#### Create Users and Groups
+In order to create new users under "Accounts":   
+> SYS255 > Accounts >> New > User  
+  
+When creating a new user, make sure to select ![image](https://user-images.githubusercontent.com/54545478/65454276-c6f17000-de12-11e9-9557-5480e892b77a.png). In this case, however, do not select the checkbox.    
+  
+In order to create a new user group and add users, select below:
+> SYS255 >> New > Group  
+[group name] >> Properties > Members
+  
+#### Group Policy - User & Creating a User Policy
+In order to create a new policy, go back to Server Manager. 
+> Server Manager > Tools > Group Policy Management  
+> > SYS255 > Create a GPO...  
+> > > [Policy Name] >> Edit > Security Filtering  
+  
+Under "Security Filtering", remove "Authentication Users" and add the new group that was just created. By doing this, not every authenticated user will be bound by this policy, just the new group. An error message will pop up after hitting "Remove"; just hit "OK". After that, select the following:
+> Security Filtering > Properties > Delegation > Advanced  
+> > Apply group policy: Deny  
+> > > Apply > OK
+  
+The policy just created is going to be configured as a wallpaper policy. To modify the policy, select the following:
+> User Configuration > Policies > Desktop > Desktop > Desktop Wallpaper > policy setting 
+  
+Once editing the policy setting, apply the wallpaper policy as:
+  
+    \\AD01-[NAME]\[Folder]\[File]  
+    
+_Make sure you have created a wallpaper folder and have shared it to the group who is affected by this policy before continuing._  
+Create another GPO to hide last log-ins, now under SYS255 > Computers, and edit the GPO by selecting:  
+> Computer Configuration > Policies > Windows Settings > Security Settings > Local Policies > Security Options > Interactive logon: Don't display last signed-in  
+  
+Then, select "Define this policy setting" and hit enable.
+
+## 9/16 - DHCP (Create a Script for DHCP)  
+In order to install PuTTY, which will be later used to remote into a device on the network, Internet Explorer Enhanced Security Configuration (IE ESC) needed to be turned off.  
+> AD01 > Server Manager > Local Server > IE Enhanced Security Configuration > Off  
+  
+Once that security was turned off, PuTTY was successfully installed. After connecting with DHCP01 through PuTTY, the class created a script called dhcpd.conf  
+![image](https://user-images.githubusercontent.com/54545478/65394797-e24f7300-dd5f-11e9-9337-4091e40131e9.png)    
+Executing the script, options for network configurations will be automatically configured, including DNS for the lease time set above. This followed the DHCP requirements for the network. To execute type the following under root privileges. This will allow the script to run at boot and enable the firewall so that ICMP and SSH requests can enter.  
+  
+    systemctl start dhcpd
+    systemctl enable dhcpd
+    firewall-cmd --list-all
+    firewall-cmd --add-service=dhcp --permanent
+    firewall -cmd --reload  
+    
+The permanent flag is important. Without it, all firewall changes will be lost, and be sure to reload the firewall so that the changes are implemented.  
+*** 
+The class worked on [Linux file permissions](https://github.com/nurit-cyber/sys255/wiki/Linux-File-Permissions) by adding users and groups and modifying permissions for files and directories.  
+***
+The class also worked on [Securing SSH](https://github.com/nurit-cyber/sys255/wiki/Secure-SSH) by accessing our CentOS workstation.
+
 ## 9/2 - ADDS (Using Server 2019, ADDS, and DNS)  
 In order to access the Server Manager on AD01, the class edited the AD01 VM through vSphere.  
 > Settings > Network adapter 1: SYS-B-LAN-[name].[name]  
@@ -171,64 +173,64 @@ After setting up the new Linux box, the class moves to AD01 and SSH into the Lin
     ls -la
     cat .bash_history  
 
-## 9/16 - DHCP (Create a Script for DHCP)  
-In order to install PuTTY, which will be later used to remote into a device on the network, Internet Explorer Enhanced Security Configuration (IE ESC) needed to be turned off.  
-> AD01 > Server Manager > Local Server > IE Enhanced Security Configuration > Off  
-  
-Once that security was turned off, PuTTY was successfully installed. After connecting with DHCP01 through PuTTY, the class created a script called dhcpd.conf  
-![image](https://user-images.githubusercontent.com/54545478/65394797-e24f7300-dd5f-11e9-9337-4091e40131e9.png)    
-Executing the script, options for network configurations will be automatically configured, including DNS for the lease time set above. This followed the DHCP requirements for the network. To execute type the following under root privileges. This will allow the script to run at boot and enable the firewall so that ICMP and SSH requests can enter.  
-  
-    systemctl start dhcpd
-    systemctl enable dhcpd
-    firewall-cmd --list-all
-    firewall-cmd --add-service=dhcp --permanent
-    firewall -cmd --reload  
-    
-The permanent flag is important. Without it, all firewall changes will be lost, and be sure to reload the firewall so that the changes are implemented.  
-*** 
-The class worked on [Linux file permissions](https://github.com/nurit-cyber/sys255/wiki/Linux-File-Permissions) by adding users and groups and modifying permissions for files and directories.  
+## 8/26 - Virtual Firewall and Windows 10 Configuration
+In the first lab, the class created a network on a program called [vSphere](https://vcenter01.cyber.local), which is similar to a virtual machine. The network composed of a linux server that hosted a workstation and an OpnSense firewall. 
+#### Assign Interfaces
+The class began by setting up the firewall (fw01) through OpnSense and then setting the network mask through vSphere of both the firewall (fw01) and the workstation (wks01) so that the workstation (wks01) may connect to the internet. 
+> fw01-sys255-[name] > Edit Settings > Network adapter 2 > SYS255-B-LAN-[name]  
+
+Open the firewall on a VM. When the screen appears as so, select 1:  
+![image](https://user-images.githubusercontent.com/54545478/65840136-1cca8a00-e2e3-11e9-9c95-170170d32aa8.png)  
+> Do not configure VLANs  
+> WAN should be changed to em0  
+> LAN should be changed to em1  
+> Optional interface: "Enter"  
+
+Should appear as so:  
+![image](https://user-images.githubusercontent.com/54545478/65840146-3e2b7600-e2e3-11e9-823e-0bac8fd319f4.png)
+
+#### Set interface IP address
+> Select option 2 > 2 > Not DHCP to configure WAN IPv4 > Enter assigned IP: 10.0.17.161 > /24 submask  
+>> Upstream gateway for WAN is 10.0.17.2 > Gateway as IPv4 server name  
+>>> No IPv6 > No DHCP > Enter > No to HTTP for GUI  
+
+> Select option 2 > 1 > LAN IP: 10.0.5.2 > /24 > No upstream gateway  
+> Enter > No DHCP > Enter > No LAN DHCP Server > No HTTP
+
+#### Windows 10 - wks01
+Edit IPv4 Properties:  
+> ![image](https://user-images.githubusercontent.com/54545478/65452184-aa533900-de0e-11e9-947a-272eda8128ea.png) > Network & Internet Settings > Change Connection Properties  
+
+    IP: 10.0.5.100
+    Subnet Mask: 255.255.255.0
+    Default Gateway: 10.0.5.2
+
+> Use the following DNS server addresses 
+
+    Preferred DNS server: 10.0.5.2
+
+> Settings > System > About > System Info > Computer name, domain, and workgroup settings > Change
+
+    wks01-[name]
+
+#### fw01 gui configuration
+Login to wks01 and search up fw01's IP address
+> root/Ch@mpl@1n!19  
+> System Wizard > General Information  
+
+    Hostname: fw1-[name]
+    Domain: [name].local
+
+> System Wizard > Configure WAN Interface  
+>> RFC1918 Networks > Uncheck "Block private networks from entering via WAN  
+> System Wizard > Set Root Password
+
 ***
-The class also worked on [Securing SSH](https://github.com/nurit-cyber/sys255/wiki/Secure-SSH) by accessing our CentOS workstation.
+In the next lab, the class accessed an on-prem virtual machine and proved that we were able to access the appropriate software and vSphere remotely so that the class knows they are able to perform work at home.  
   
-## 9/23 - ADDS and Group Policy (Create OU's and GPO's)  
-#### OU Structure Creation
-In learning ADDS, the class learned about creating OU (organizational units) and policies. To begin, sign in on AD01 and select the following:   
-> Server Manager > Tools > Active Directory Users and Computers   
-> > [name].local >> New > Organizational Unit  
-  
-In order to create another OU under that, just right click. In this case, under SYS255, create 3 sub-OU's (Accounts, Computers, Groups). The class then moved on to create more users in AD.   
-#### Create Users and Groups
-In order to create new users under "Accounts":   
-> SYS255 > Accounts >> New > User  
-  
-When creating a new user, make sure to select ![image](https://user-images.githubusercontent.com/54545478/65454276-c6f17000-de12-11e9-9557-5480e892b77a.png). In this case, however, do not select the checkbox.    
-  
-In order to create a new user group and add users, select below:
-> SYS255 >> New > Group  
-[group name] >> Properties > Members
-  
-#### Group Policy - User & Creating a User Policy
-In order to create a new policy, go back to Server Manager. 
-> Server Manager > Tools > Group Policy Management  
-> > SYS255 > Create a GPO...  
-> > > [Policy Name] >> Edit > Security Filtering  
-  
-Under "Security Filtering", remove "Authentication Users" and add the new group that was just created. By doing this, not every authenticated user will be bound by this policy, just the new group. An error message will pop up after hitting "Remove"; just hit "OK". After that, select the following:
-> Security Filtering > Properties > Delegation > Advanced  
-> > Apply group policy: Deny  
-> > > Apply > OK
-  
-The policy just created is going to be configured as a wallpaper policy. To modify the policy, select the following:
-> User Configuration > Policies > Desktop > Desktop > Desktop Wallpaper > policy setting 
-  
-Once editing the policy setting, apply the wallpaper policy as:
-  
-    \\AD01-[NAME]\[Folder]\[File]  
-    
-_Make sure you have created a wallpaper folder and have shared it to the group who is affected by this policy before continuing._  
-Create another GPO to hide last log-ins, now under SYS255 > Computers, and edit the GPO by selecting:  
-> Computer Configuration > Policies > Windows Settings > Security Settings > Local Policies > Security Options > Interactive logon: Don't display last signed-in  
-  
-Then, select "Define this policy setting" and hit enable.
+1. [LAN/WAN](https://github.com/nurit-cyber/sys255/wiki/LAN-WAN)
+2. [Default Gateway](https://github.com/nurit-cyber/sys255/wiki/Default-Gateway)
+3. [DHCP](https://github.com/nurit-cyber/sys255/wiki/DHCP) 
+ 
+
 
