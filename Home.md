@@ -1,3 +1,23 @@
+## 10/7 - Server Core / Remote Administrator Tools
+#### FS01 Requirements
+#### Use RSAT to manage Active Directory
+#### Use RSAT to add File Services to FS01 and create a Sales Users share
+Setting up GPO
+> Server Manager > Tools > Group Policy Management >> SYS255 > Create a GPO...  
+> Add > Sales-Users  
+> Remove > All Authenticated Users  
+> Group Policy Management > [New GPO] >> Edit  
+> User Configuration > Preferences > Windows Settings > Drive Maps  
+> Drive Maps >> New > Mapped Drive > General  
+
+    Location: \\FS01-Nurit\Sales
+    Label as: Sales
+    Drive Letter: Use: S
+
+> Common > Run in logged... > Item-level targeting > Targeting  
+> Targeting Editor > New Item > Organizational Unit > SYS255  
+> Restart  
+
 ## 9/23 - ADDS and Group Policy (Create OU's and GPO's)  
 #### OU Structure Creation
 In learning ADDS, the class learned about creating OU (organizational units) and policies. To begin, sign in on AD01 and select the following:   
