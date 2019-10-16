@@ -2,6 +2,8 @@
 #### FS01 Requirements
 #### Use RSAT to manage Active Directory
 #### Use RSAT to add File Services to FS01 and create a Sales Users share
+I had an issue where my AD02 server was not connecting to the internet, not allowing me to set up the shared folder. I fixed this issue by going inside my FW02 VM and then resetting all of the settings and then resetting up my firewall from scratch. 
+
 Setting up GPO
 > Server Manager > Tools > Group Policy Management >> SYS255 > Create a GPO...  
 >> Add > Sales-Users  
