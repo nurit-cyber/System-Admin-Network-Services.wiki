@@ -1,7 +1,16 @@
 ## 10/26 - DHCP is Down!
 #### Install DHCP on FS01
-> Server Manager > All Servers > FS01 >> Add New Roles and Features > Server Roles > DHCP Server
->> All Servers > AD02 >> Add New Roles and Features > Features > Remote Administration Tools > Remote Server Administration Tools > Role Administration Tools > DHCP Server Tools
+> Server Manager > All Servers > FS01 >> Add New Roles and Features > Server Roles > DHCP Server  
+>> All Servers > AD02 >> Add New Roles and Features > Features > Remote Administration Tools > Remote Server Administration Tools > Role Administration Tools > DHCP Server Tools  
+
+After these roles and features have been installed, it is still necessary to set the parameters and the scope for the new DHCP server. This can be done after finishing the set up process that should appear at the flag on the top right corner of the screen. 
+
+> Server Manager > DHCP > FS01 >> DHCP Manager > Scope >> Add New Scope 
+
+    IP Range: 10.0.5.150 - 10.0.5.200
+    CIDR: 24
+    Net Mask: 255.255.255.0
+    Router: 10.0.5.2
 
 
 ## 10/7 - Server Core / Remote Administrator Tools
