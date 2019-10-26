@@ -20,6 +20,20 @@ Troubleshooting:
  - Uninstall DHCP Feature and reinstall it
  - Removed FS01 from Server Manager and re-enter it
 
+***
+#### Apache Lab
+To set up web01 to the new the network, the class needs to set up the the internet connections. In order to do so, enter _nmtui_ and edit the connections. 
+
+    IP address: 10.0.5.4
+    Network Mask: 255.255.255.0
+    DNS Server: 10.0.5.6
+    Domain: [name].local
+    Host Name: web01-[name]
+
+Turn off Root Level SSH
+![image](https://user-images.githubusercontent.com/54545478/67627280-ed963280-f826-11e9-8575-0db8cd4a400d.png)
+
+
 ## 10/7 - Server Core / Remote Administrator Tools
 #### FS01 Requirements
 #### Use RSAT to manage Active Directory
