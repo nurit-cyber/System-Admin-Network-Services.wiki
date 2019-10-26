@@ -12,6 +12,13 @@ After these roles and features have been installed, it is still necessary to set
     Net Mask: 255.255.255.0
     Router: 10.0.5.2
 
+Troubleshooting: 
+ - Make sure that AD02 has DHCP Server Tools installed in its Features under Add Roles and Features
+ - Double check within DHCP Manager if the assigned router is 10.0.5.2
+ - Restart FS01
+ - Restart AD02, WKS02
+ - Uninstall DHCP Feature and reinstall it
+ - Removed FS01 from Server Manager and re-enter it
 
 ## 10/7 - Server Core / Remote Administrator Tools
 #### FS01 Requirements
