@@ -1,3 +1,9 @@
+## 10/26 - DHCP is Down!
+#### Install DHCP on FS01
+> Server Manager > All Servers > FS01 >> Add New Roles and Features > Server Roles > DHCP Server
+>> All Servers > AD02 >> Add New Roles and Features > Features > Remote Administration Tools > Remote Server Administration Tools > Role Administration Tools > DHCP Server Tools
+
+
 ## 10/7 - Server Core / Remote Administrator Tools
 #### FS01 Requirements
 #### Use RSAT to manage Active Directory
