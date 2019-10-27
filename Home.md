@@ -23,7 +23,7 @@ Troubleshooting:
 ***
 The class then worked on setting up their [Apache Server](https://github.com/nurit-cyber/sys255/wiki/Apache-Lab)
 ***
-## Apache Logging Assignment
+#### Apache Logging Assignment
 To access Apache access logs
 
     tail -n 3 /var/log/httpd/access_log
