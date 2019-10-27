@@ -24,14 +24,15 @@ Troubleshooting:
 #### Apache Lab
 To set up web01 to the new the network, the class needs to set up the the internet connections. In order to do so, enter _nmtui_ and edit the connections. 
 
-    IP address: 10.0.5.4
-    Network Mask: 255.255.255.0
+    IP address: 10.0.5.4/24
+    Gateway: 10.0.5.2
     DNS Server: 10.0.5.6
     Domain: [name].local
     Host Name: web01-[name]
 
-Turn off Root Level SSH
-![image](https://user-images.githubusercontent.com/54545478/67627280-ed963280-f826-11e9-8575-0db8cd4a400d.png)
+Add web01 to AD DNS and [Turn off Root Level SSH](https://github.com/nurit-cyber/System-Admin-Network-Services/wiki/Secure-SSH)  
+![image](https://user-images.githubusercontent.com/54545478/67627280-ed963280-f826-11e9-8575-0db8cd4a400d.png)  
+Determine that this worked using PuTTY or PowerShell to remote into web01. 
 
 
 ## 10/7 - Server Core / Remote Administrator Tools
