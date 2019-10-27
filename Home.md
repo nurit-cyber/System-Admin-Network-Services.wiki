@@ -28,7 +28,8 @@ To access Apache access logs
 
     tail -n 3 /var/log/httpd/access_log
 
-The general breakdown of Apache access logs is the following: 
+The general breakdown of Apache access logs is the following:  
+![image](https://user-images.githubusercontent.com/54545478/67628981-496fb400-f845-11e9-816c-a93e932ddba7.png)
 
 ## 10/7 - Server Core / Remote Administrator Tools
 #### FS01 Requirements
