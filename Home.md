@@ -33,6 +33,8 @@ To set up web01 to the new the network, the class needs to set up the the intern
 Add web01 to AD DNS and [Turn off Root Level SSH](https://github.com/nurit-cyber/System-Admin-Network-Services/wiki/Secure-SSH)  
 ![image](https://user-images.githubusercontent.com/54545478/67627280-ed963280-f826-11e9-8575-0db8cd4a400d.png)  
 Determine that this worked using PuTTY or PowerShell to remote into web01. 
+Troubleshoot:
+ - Make sure that it is connected to SYS-B-LAN-[name]
 
 
 ## 10/7 - Server Core / Remote Administrator Tools
