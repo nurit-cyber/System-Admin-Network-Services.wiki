@@ -50,16 +50,49 @@ Pay attention to the backward tick marks below. To set up the ssh-agent:
     eval `ssh-agent`
     ssh-add -t 1h
 
-Voila! Now the user is able to ssh without having to enter a password every time for the next hour. 
-####/etc/sudoers
+Voila! Now the user is able to ssh without having to enter a password every time for the next hour.  
+
+#### /etc/sudoers  
 To be a little more effective when running automations, it would be useful to run an automation without retyping the password again for elevated users. In order to do this:
 
-    ssh clone2
-    sudo nano /etc/sudoers
-    ssh clone3 
+    ssh clone2 (3)
     sudo nano /etc/sudoers
 
-Once editing "sudoers", uncomment 
+Once editing "sudoers", uncomment ![image](https://user-images.githubusercontent.com/54545478/69076569-c1bf3480-0a01-11ea-9c69-eaf972976957.png)
+
+The next step is to fully set up pssh. Create a document for all of the desired hosts formatted like so:
+
+    [user] [host]
+
+To test:
+
+    pssh -i -h [host file] uptime
+    pssh -i -h [host file] uname -a
+    pssh -i -h [host file] sudo yum -y install tree
+    pssh -i -h [host file] tree /etc/yum.repos.d/
+
+#### Ansible 
+For easier automations, ansible is a comprehensive way to run and view the automations. 
+
+    sudo yum install ansible
+    pssh -i -h [host file] sudo yum install ansible
+
+To test:
+
+    ansible all -i [host file] -m ping
+    ansible all -i [host file] -a "tail -n 1 /etc/passwd"
+    ansible all -b -i [host file] -a "tail -n 1 /etc/shadow"
+    ansible all -b -i [host file] -a "firewall-cmd --add-port=[#]/tcp --permanent
+    ansible all -b -i [host file] -a "firewall-cmd --reload"
+    ansible all -b -i [host file] -a "firewall-cmd --list-all"
+
+#### Ansible Playbook
+To familiarize with Ansible, create a playbook
+    
+    mkdir nginx
+    cd nginx && wget https://gist.githubusercontent.com/icasimpan/803955c7d43e847ce12ff9422c1cbbc4/raw/c1753594e638590ac4d54e685dd3ae1ee1d9f40a/nginx-centos7.yml
+    nano nginx-centos7-yml
+    
 ## 10/21 - DHCP is Down!
 #### Install DHCP on FS01
 > Server Manager > All Servers > FS01 >> Add New Roles and Features > Server Roles > DHCP Server  
