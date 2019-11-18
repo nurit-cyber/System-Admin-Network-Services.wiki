@@ -3,7 +3,8 @@
 In VMWare Workstation Home tab, select "Open VM" and then select the CentOS VM to create another.  
 
 In order to create a linked clone:
-> VMWare >> CentOS VM tab > Manage > Clone 
+> VMWare >> CentOS VM tab > Manage > Clone  
+
 Then follow the prompts, and when asked what kind of clone to create, select "linked". Repeat those steps until 3 linked clones have been created. 
 
 Turn on OpenSense Firewall, and modify the network connection on the three linked clones.Make sure that the connection is not on "Bridged" to "Custom" and select whatever network the servers are on. 
@@ -92,7 +93,23 @@ To familiarize with Ansible, create a playbook
     mkdir nginx
     cd nginx && wget https://gist.githubusercontent.com/icasimpan/803955c7d43e847ce12ff9422c1cbbc4/raw/c1753594e638590ac4d54e685dd3ae1ee1d9f40a/nginx-centos7.yml
     nano nginx-centos7-yml
-    
+
+Add below:  
+![image](https://user-images.githubusercontent.com/54545478/69078071-11ebc600-0a05-11ea-90dc-4bfdef142ab9.png)  
+
+   touch index.html
+   nano index.html
+
+Write whatever you want in index.html
+
+   eval `ssh-agent`
+   ssh-add
+   ansible-playbook nginx-centos7.tml -i ../[host file]
+   curl clone2
+   curl clone3
+
+You should be able to see what was written in index.html
+
 ## 10/21 - DHCP is Down!
 #### Install DHCP on FS01
 > Server Manager > All Servers > FS01 >> Add New Roles and Features > Server Roles > DHCP Server  
