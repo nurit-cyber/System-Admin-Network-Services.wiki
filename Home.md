@@ -1,3 +1,65 @@
+## 11/18 - Cloning and Automation
+#### OVA Import
+In VMWare Workstation Home tab, select "Open VM" and then select the CentOS VM to create another.  
+
+In order to create a linked clone:
+> VMWare >> CentOS VM tab > Manage > Clone 
+Then follow the prompts, and when asked what kind of clone to create, select "linked". Repeat those steps until 3 linked clones have been created. 
+
+Turn on OpenSense Firewall, and modify the network connection on the three linked clones.Make sure that the connection is not on "Bridged" to "Custom" and select whatever network the servers are on. 
+
+    nmtui
+        IP Address: 10.0.6.70/24 (71) (72)
+        Default Gateway: 10.0.6.2
+        DNS: 10.0.6.2
+    useradd [name]
+    passwd [name]
+    usermod -aG wheel [name]
+
+Clone 1 is going to be the main clone that the assignment is going to be on. Therefore, this clone is going to need to be able to ssh to all of the other clones. To set this up, set up the following:
+
+    nano /etc/hosts
+         [add the other 2 clones as hosts]
+         #.#.#.#   [name]
+
+Test if this has worked without the appropriate DNS server by pinging. 
+
+    ping -c1 clone2
+    ping -c1 clone3
+
+#### PSSH
+For the next step, we need to install epel-release and PSSH:
+    
+    sudo yum install epel-release && sudo yum install pssh
+
+Instead of a regular ssh logon, the goal is to create a RSA public and private key protected by a passphrase. This creates a more secure connection. Create a key and then copy them to the other clones so that ssh-ing will be successful.
+
+    ssh-keygen
+    ssh-copy-id [name]@clone2
+    ssh-copy-id [name]@clone3
+
+To double check:
+
+    cat .ssh/authorized_keys
+
+#### ssh-agent
+While having the keys protected by a passphrase is a good step to security, it gets tedious to do multiple tasks between computers when ssh-ing into them. One way to overcome this is to allow a passwordless login after loading the ssh-agent for a set amount of time. 
+
+Pay attention to the backward tick marks below. To set up the ssh-agent:
+
+    eval `ssh-agent`
+    ssh-add -t 1h
+
+Voila! Now the user is able to ssh without having to enter a password every time for the next hour. 
+####/etc/sudoers
+To be a little more effective when running automations, it would be useful to run an automation without retyping the password again for elevated users. In order to do this:
+
+    ssh clone2
+    sudo nano /etc/sudoers
+    ssh clone3 
+    sudo nano /etc/sudoers
+
+Once editing "sudoers", uncomment 
 ## 10/21 - DHCP is Down!
 #### Install DHCP on FS01
 > Server Manager > All Servers > FS01 >> Add New Roles and Features > Server Roles > DHCP Server  
