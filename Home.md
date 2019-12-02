@@ -110,6 +110,10 @@ Write whatever you want in index.html
 
 You should be able to see what was written in index.html
 
+## 11/11 - Linux Assessment
+#### Tips
+If after changing the remote computer's password disallows the user to ssh into the remote computer (incorrect password), double check that permitted passwords do not need a lifespan of "x". This usually has been set to 7 and can be found in /etc/login.defs
+
 ## 10/21 - DHCP is Down!
 #### Install DHCP on FS01
 > Server Manager > All Servers > FS01 >> Add New Roles and Features > Server Roles > DHCP Server  
