@@ -37,6 +37,23 @@ Since I utilized a simple Python server on my blog01 computer, I can utilize ano
 ![image](https://user-images.githubusercontent.com/54545478/69985006-69f7f180-1508-11ea-90fb-fdcb251c75b9.png)
 
 Another way to access files easily from different computers is utilizing C$ if both workstations/devices are on the same network. 
+
+![image](https://user-images.githubusercontent.com/54545478/69985128-9c095380-1508-11ea-96df-8f2cab3fae8b.png)
+
+Using this, it is even possible to transfer files using C$
+
+    Copy-Item -Path .\tasklist.txt -Destination \\FS01-[name]\C$
+    Get-Content \\FS01-[name]\C$\tasklist.txt -Tail 5
+
+And then the screen should show the last 5 lines of "tasklist.txt" which is now on FS01.
+
+It is also possible to pull down files from the internet:
+
+    curl -o test [website]
+    more .\test
+
+After pulling down the website, under "test", the website's HTML code should be visible.
+
 ## 11/18 - Cloning and Automation
 #### OVA Import
 In VMWare Workstation Home tab, select "Open VM" and then select the CentOS VM to create another.  
