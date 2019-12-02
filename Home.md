@@ -32,7 +32,9 @@ Scripting languages (including python) can be used to enable an HTTP file transf
     sudo firewall-cmd --reload
     python -m SimpleHTTPServer 8009
 
-Since I utilized a simple Python server on my blog01 computer, I can utilize another workstation to access files on the designated port: 8009. By doing so, I can access almost any file by entering the following URL: _blog01-nurit:8009/[desired-file-name]_
+Since I utilized a simple Python server on my blog01 computer, I can utilize another workstation to access files on the designated port: 8009. By doing so, I can access almost any file by entering the following URL:
+
+![image](https://user-images.githubusercontent.com/54545478/69985006-69f7f180-1508-11ea-90fb-fdcb251c75b9.png)
 
 Another way to access files easily from different computers is utilizing C$ if both workstations/devices are on the same network. 
 ## 11/18 - Cloning and Automation
