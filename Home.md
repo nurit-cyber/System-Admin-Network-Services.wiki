@@ -1,3 +1,40 @@
+## 12/2 - Blackbelt File Transfer
+#### Windows Powershell (AD02) --> Linux
+It is possible to push a file from one workstation/device to another utilizing _scp_. For example:
+
+    tasklist > tasklist.txt
+    scp .\tasklist.txt [username]@[computer-name]:
+    ssh [username]@[computer-name]
+    tail -n 5 tasklist.txt
+
+There, you should be able to see the last 5 lines in _tasklist.txt_
+
+#### Windows SCP <-- Linux
+You can also pull files from Linux to another workstation/device by using _scp_ or _pscp_. On the workstation that you would like to transfer files to, enter the following:
+
+    scp [username]@[computer-name]:/etc/passwd .
+    cat ./passwd
+
+After entering _cat_, you should be able to see all of the contents in the file you pulled from the remote workstation. 
+
+#### FW01 --> Linux SCP
+It is also possible to use SCP as a linux-to-linux transfer. As an example:
+
+    ifconfig > fw1.ifconfig
+    head -n 3 fw1.ifconfig
+    scp fw1.ifconfig [username]@[computer-name]:/tmp
+    ssh -t [username]@[computer-name] "tail -n 3 /tmp/fw1.ifconfig"
+
+#### Windows or Linux <-- Windows or Linux/Python SimpleHTTPServer
+Scripting languages (including python) can be used to enable an HTTP file transfer. First, it is important to set up firewall ports that will be used to access the files and setting up a simple HTTP server utilizing Python. 
+
+    sudo firewall-cmd --add-port 8009/tcp --permanent
+    sudo firewall-cmd --reload
+    python -m SimpleHTTPServer 8009
+
+Since I utilized a simple Python server on my blog01 computer, I can utilize another workstation to access files on the designated port: 8009. By doing so, I can access almost any file by entering the following URL: _blog01-nurit:8009/[desired-file-name]_
+
+Another way to access files easily from different computers is utilizing C$ if both workstations/devices are on the same network. 
 ## 11/18 - Cloning and Automation
 #### OVA Import
 In VMWare Workstation Home tab, select "Open VM" and then select the CentOS VM to create another.  
